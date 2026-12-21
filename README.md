@@ -1,73 +1,23 @@
 # Trustline
 
-*Trace anything back to its origin*
+Trustline explores how a buyer might trace a shipment back to its origin. The repository contains a [React dashboard](frontend/src/pages/Dashboard.tsx), [wallet utilities](frontend/src/lib/wallet.ts) and Soroban [token](contracts/src/modules/token.rs) and [oracle](contracts/src/modules/oracle.rs) modules.
 
+**Project status** · Batch registration, custody transfers and recalls are design goals. The dashboard includes placeholder controls. No verified deployment or complete on-chain batch history is documented.
 
-Register every batch, log every handoff, and let buyers verify provenance on Stellar.
+## Run the frontend
 
+Use Node.js 22 and npm. In `frontend/`, copy [.env.example](frontend/.env.example) to `.env` and supply testnet settings for any configured contracts. Install Freighter for wallet checks.
 
-## At a glance
-
-- _Live demo: pending_
-- Stellar testnet · Soroban smart contracts
-- Capability modules: `tokenization`
-- Contract modules: `token` · `oracle`
-
-## Features
-
-- Register batch
-- Log handoff
-- Verify origin
-- Recall
-
-## How it works
-
-1. Open the app and connect your Stellar wallet (Freighter).
-2. Use the dashboard to interact with the deployed contracts.
-3. Each on-chain action returns a transaction hash and an explorer link.
-4. State updates come from chain reads — no off-chain trust required.
-
-## Architecture
-
-- **Frontend:** Vite + React + TypeScript + Tailwind + shadcn/ui + Framer Motion
-- **Smart contracts:** Rust + Soroban SDK on Stellar testnet
-- **Composed modules:** `token` · `oracle`
-- **Pages:** landing, dashboard, batch-detail, verify
-
-## Tech stack
-
-| Layer | Choice |
-|---|---|
-| Frontend | React + Vite + Tailwind + shadcn/ui |
-| Animation | Framer Motion |
-| Wallet | Freighter |
-| Smart contracts | Soroban (Rust) |
-| Network | Stellar testnet |
-| Hosting | Vercel |
-
-## Deployed contracts
-
-| Module | Contract ID | Explorer |
-|---|---|---|
-| _pending_ | _pending_ | _pending_ |
-
-## Getting started
-
-```bash
+```sh
 cd frontend
 npm install
-cp .env.example .env
 npm run dev
 ```
 
-## Environment variables
+Open the URL printed by Vite. Inspect the dashboard first with the wallet disconnected, then connect a testnet wallet. Check that the account display changes. A wallet connection alone does not verify a contract transaction.
 
-- `VITE_STELLAR_NETWORK` — network name (default `testnet`)
-- `VITE_STELLAR_RPC_URL` — Soroban RPC URL
-- `VITE_STELLAR_NETWORK_PASSPHRASE` — network passphrase
-- `VITE_EXPLORER_BASE` — explorer base URL
-- `VITE_CONTRACT_<MODULE>_ID` — one per deployed module
+## Build and test
 
-## License
+Run `npm run build` from `frontend/` for the TypeScript and Vite build. With Rust and Cargo installed, run `cargo check` and `cargo test` from `contracts/`. Check the number of tests discovered before drawing any coverage conclusions.
 
-MIT
+The repository includes generated scaffolding. Marella Venkata Deepak maintains this copy. See the [contract composition](contracts/src/lib.rs) for the implemented modules.
